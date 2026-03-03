@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔑 Password Generator - Password Fortress</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>Password Fortress</span>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/analyzer" class="nav-link">Analyzer</a>
+                <a href="/generator" class="nav-link active">Generator</a>
+                <a href="/education" class="nav-link">Education</a>
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/about" class="nav-link">About</a>
+                <a href="/contact" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="background-animation">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-key"></i>
+                <h1>Password Generator</h1>
+            </div>
+            <p class="subtitle">Generate cryptographically secure passwords with custom settings</p>
+        </div>
+
+        <div class="generator-form">
+            <div class="settings-section">
+                <h3><i class="fas fa-cog"></i> Generation Settings</h3>
+                
+                <div class="setting-group">
+                    <label for="length">Password Length: <span id="length-value">12</span></label>
+                    <input type="range" id="length" min="4" max="128" value="12" class="slider">
+                </div>
+
+                <div class="checkbox-grid">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="uppercase" checked>
+                        <label for="uppercase">
+                            <i class="fas fa-font"></i>
+                            Uppercase Letters (A-Z)
+                        </label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lowercase" checked>
+                        <label for="lowercase">
+                            <i class="fas fa-font"></i>
+                            Lowercase Letters (a-z)
+                        </label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="numbers" checked>
+                        <label for="numbers">
+                            <i class="fas fa-hashtag"></i>
+                            Numbers (0-9)
+                        </label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="symbols" checked>
+                        <label for="symbols">
+                            <i class="fas fa-at"></i>
+                            Symbols (!@#$%^&*)
+                        </label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="exclude_ambiguous">
+                        <label for="exclude_ambiguous">
+                            <i class="fas fa-eye-slash"></i>
+                            Exclude Ambiguous (0O1lI)
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <button class="generate-btn" onclick="generatePassword()">
+                <i class="fas fa-magic"></i>
+                <span>Generate Password</span>
+                <div class="btn-glow"></div>
+            </button>
+
+            <div class="result-section" id="result-section" style="display: none;">
+                <div class="password-output">
+                    <div class="password-display">
+                        <input type="text" id="generated-password" readonly>
+                        <button class="copy-btn" onclick="copyPassword()">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="password-analysis">
+                    <div class="analysis-header">
+                        <h3>Password Analysis</h3>
+                        <div class="strength-badge" id="strength-badge">
+                            Strong
+                        </div>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                            <div class="progress-glow" id="progress-glow"></div>
+                        </div>
+                        <span class="score-text" id="score-text">5/5</span>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="metric-content">
+                                <h4>Entropy</h4>
+                                <p id="entropy-value">0 bits</p>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="metric-content">
+                                <h4>Crack Time</h4>
+                                <p id="crack-time-value">Unknown</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="generatePassword()">
+                        <i class="fas fa-redo"></i>
+                        Generate Another
+                    </button>
+                    <a href="/analyzer" class="btn btn-outline">
+                        <i class="fas fa-search"></i>
+                        Analyze in Detail
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Password Tips -->
+        <div class="tips-section">
+            <h3><i class="fas fa-lightbulb"></i> Password Tips</h3>
+            <div class="tips-grid">
+                <div class="tip-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Use at least 12 characters for strong security</span>
+                </div>
+                <div class="tip-item">
+                    <i class="fas fa-random"></i>
+                    <span>Include a mix of character types</span>
+                </div>
+                <div class="tip-item">
+                    <i class="fas fa-ban"></i>
+                    <span>Avoid dictionary words and personal info</span>
+                </div>
+                <div class="tip-item">
+                    <i class="fas fa-key"></i>
+                    <span>Use unique passwords for each account</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const navToggle = document.querySelector('.nav-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        if (navToggle) {
+            navToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+                this.classList.toggle('active');
+            });
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('.nav-container')) {
+                    navMenu.classList.remove('active');
+                    navToggle.classList.remove('active');
+                }
+            });
+        }
+
+        // Update length display
+        document.getElementById('length').addEventListener('input', function() {
+            document.getElementById('length-value').textContent = this.value;
+        });
+
+        async function generatePassword() {
+            const settings = {
+                length: parseInt(document.getElementById('length').value),
+                uppercase: document.getElementById('uppercase').checked,
+                lowercase: document.getElementById('lowercase').checked,
+                numbers: document.getElementById('numbers').checked,
+                symbols: document.getElementById('symbols').checked,
+                exclude_ambiguous: document.getElementById('exclude_ambiguous').checked
+            };
+
+            try {
+                const response = await fetch('/api/generate-password', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(settings)
+                });
+
+                const data = await response.json();
+
+                if (data.error) {
+                    alert(data.error);
+                    return;
+                }
+
+                // Display the generated password
+                document.getElementById('generated-password').value = data.password;
+                
+                // Update analysis
+                updateAnalysis(data);
+                
+                // Show result section
+                const resultSection = document.getElementById('result-section');
+                resultSection.style.display = 'block';
+                resultSection.classList.add('animate-in');
+
+            } catch (error) {
+                console.error('Error generating password:', error);
+                alert('Error generating password. Please try again.');
+            }
+        }
+
+        function updateAnalysis(data) {
+            // Update strength badge
+            const strengthBadge = document.getElementById('strength-badge');
+            strengthBadge.textContent = data.strength;
+            strengthBadge.className = `strength-badge strength-${data.strength.toLowerCase().replace(' ', '-')}`;
+
+            // Update progress bar
+            const progressWidth = (data.score / 5) * 100;
+            document.getElementById('progress-fill').style.width = progressWidth + '%';
+            document.getElementById('progress-glow').style.width = progressWidth + '%';
+            document.getElementById('score-text').textContent = `${data.score}/5`;
+
+            // Update metrics
+            document.getElementById('entropy-value').textContent = `${data.entropy} bits`;
+            document.getElementById('crack-time-value').textContent = data.crack_time;
+        }
+
+        function copyPassword() {
+            const passwordField = document.getElementById('generated-password');
+            passwordField.select();
+            document.execCommand('copy');
+            
+            // Visual feedback
+            const copyBtn = document.querySelector('.copy-btn');
+            const originalIcon = copyBtn.innerHTML;
+            copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+            copyBtn.style.color = '#4caf50';
+            
+            setTimeout(() => {
+                copyBtn.innerHTML = originalIcon;
+                copyBtn.style.color = '';
+            }, 2000);
+        }
+
+        // Generate initial password on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            generatePassword();
+        });
+    </script>
+</body>
+</html>

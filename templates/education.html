@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 Security Education - Password Fortress</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>Password Fortress</span>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/analyzer" class="nav-link">Analyzer</a>
+                <a href="/generator" class="nav-link">Generator</a>
+                <a href="/education" class="nav-link active">Education</a>
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/about" class="nav-link">About</a>
+                <a href="/contact" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="education-page">
+        <div class="container">
+            <div class="page-header">
+                <h1><i class="fas fa-graduation-cap"></i> Password Security Education</h1>
+                <p>Learn the fundamentals of password security and protect yourself from cyber threats</p>
+            </div>
+
+            <!-- Password Basics -->
+            <section class="education-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-book"></i> Password Fundamentals</h2>
+                </div>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <div class="card-icon">
+                            <i class="fas fa-ruler"></i>
+                        </div>
+                        <h3>Password Length</h3>
+                        <p>Length is the most important factor in password strength. Each additional character exponentially increases the time needed to crack a password.</p>
+                        <ul>
+                            <li><strong>Minimum:</strong> 12 characters for personal accounts</li>
+                            <li><strong>Recommended:</strong> 16+ characters for sensitive accounts</li>
+                            <li><strong>Enterprise:</strong> 20+ characters for administrative access</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <div class="card-icon">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <h3>Character Complexity</h3>
+                        <p>Using different character types increases the password space and makes brute force attacks more difficult.</p>
+                        <ul>
+                            <li><strong>Lowercase:</strong> a-z (26 characters)</li>
+                            <li><strong>Uppercase:</strong> A-Z (26 characters)</li>
+                            <li><strong>Numbers:</strong> 0-9 (10 characters)</li>
+                            <li><strong>Symbols:</strong> !@#$%^&* (32+ characters)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Common Attacks -->
+            <section class="education-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-exclamation-triangle"></i> Common Attack Methods</h2>
+                </div>
+                <div class="attack-methods">
+                    <div class="attack-card">
+                        <div class="attack-header">
+                            <i class="fas fa-list"></i>
+                            <h3>Dictionary Attacks</h3>
+                        </div>
+                        <p>Attackers use lists of common passwords and words to guess your password.</p>
+                        <div class="prevention">
+                            <strong>Prevention:</strong> Avoid dictionary words, names, and common phrases.
+                        </div>
+                    </div>
+                    <div class="attack-card">
+                        <div class="attack-header">
+                            <i class="fas fa-hammer"></i>
+                            <h3>Brute Force</h3>
+                        </div>
+                        <p>Systematic attempts to guess passwords by trying every possible combination.</p>
+                        <div class="prevention">
+                            <strong>Prevention:</strong> Use long passwords with high entropy.
+                        </div>
+                    </div>
+                    <div class="attack-card">
+                        <div class="attack-header">
+                            <i class="fas fa-user-secret"></i>
+                            <h3>Social Engineering</h3>
+                        </div>
+                        <p>Manipulating people to reveal passwords through deception or psychological tricks.</p>
+                        <div class="prevention">
+                            <strong>Prevention:</strong> Never share passwords and be wary of phishing attempts.
+                        </div>
+                    </div>
+                    <div class="attack-card">
+                        <div class="attack-header">
+                            <i class="fas fa-database"></i>
+                            <h3>Credential Stuffing</h3>
+                        </div>
+                        <p>Using leaked passwords from one breach to access accounts on other services.</p>
+                        <div class="prevention">
+                            <strong>Prevention:</strong> Use unique passwords for every account.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Best Practices -->
+            <section class="education-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-shield-alt"></i> Security Best Practices</h2>
+                </div>
+                <div class="best-practices">
+                    <div class="practice-item">
+                        <div class="practice-number">1.</div>
+                        <div class="practice-content">
+                            <h4> Use a Password Manager</h4>
+                            <p>Password managers generate and store unique, strong passwords for all your accounts. They're the most effective way to maintain good password hygiene.</p>
+                        </div>
+                    </div>
+                    <div class="practice-item">
+                        <div class="practice-number">2. </div>
+                        <div class="practice-content">
+                            <h4>Enable Two-Factor Authentication</h4>
+                            <p>2FA adds an extra layer of security beyond passwords. Even if your password is compromised, attackers still need the second factor.</p>
+                        </div>
+                    </div>
+                    <div class="practice-item">
+                        <div class="practice-number">3. </div>
+                        <div class="practice-content">
+                            <h4>Regular Password Updates</h4>
+                            <p>Change passwords immediately if you suspect a breach. For high-security accounts, consider periodic updates every 6-12 months.</p>
+                        </div>
+                    </div>
+                    <div class="practice-item">
+                        <div class="practice-number">4.</div>
+                        <div class="practice-content">
+                            <h4>Monitor for Breaches</h4>
+                            <p>Use services like Have I Been Pwned to check if your accounts have been compromised in data breaches.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+           <!-- Password Strength Calculator -->
+<section class="education-section">
+    <div class="section-header">
+        <h2><i class="fas fa-calculator"></i> Understanding Password Strength</h2>
+        <p>How entropy directly affects how fast a password can be cracked</p>
+    </div>
+
+    <div class="strength-calculator">
+        <div class="calculator-content">
+            <h3>🔐 Password Entropy Breakdown</h3>
+            <p class="calculator-desc">
+                Entropy measures password unpredictability.  
+                As entropy increases, the number of possible combinations increases — making attacks slower.
+            </p>
+
+            <div class="entropy-grid">
+                <!-- Weak -->
+                <div class="entropy-card weak">
+                    <span class="entropy-level">Weak</span>
+                    <div class="entropy-row">
+                        <strong>Entropy:</strong>
+                        <span>&lt; 30 bits</span>
+                    </div>
+                    <div class="entropy-row">
+                        <strong>Crack Time:</strong>
+                        <span>Seconds to Minutes</span>
+                    </div>
+                    <div class="entropy-row">
+                        <strong>Example:</strong>
+                        <code>password123</code>
+                    </div>
+                </div>
+
+                <!-- Fair -->
+                <div class="entropy-card fair">
+                    <span class="entropy-level">Fair</span>
+                    <div class="entropy-row">
+                        <strong>Entropy:</strong>
+                        <span>30 – 50 bits</span>
+                    </div>
+                    <div class="entropy-row">
+                        <strong>Crack Time:</strong>
+                        <span>Hours to Days</span>
+                    </div>
+                    <div class="entropy-row">
+                        <strong>Example:</strong>
+                        <code>MyP@ssw0rd!</code>
+                    </div>
+                </div>
+
+                <!-- Good -->
+                <div class="entropy-card good">
+                    <span class="entropy-level">Good</span>
+                    <div class="entropy-row">
+                        <strong>Entropy:</strong>
+                        <span>50 – 70 bits</span>
+                    </div>
+                    <div class="entropy-row">
+                        <strong>Crack Time:</strong>
+                        <span>Years to Decades</span>
+                    </div>
+                    <div class="entropy-row">
+                        <strong>Example:</strong>
+                        <code>Tr0ub4dor&3</code>
+                    </div>
+                </div>
+
+                <!-- Strong -->
+                <div class="entropy-card strong">
+                    <span class="entropy-level">Strong</span>
+                    <div class="entropy-row">
+                        <strong>Entropy:</strong>
+                        <span>70+ bits</span>
+                    </div>
+                    <div class="entropy-row">
+                        <strong>Crack Time:</strong>
+                        <span>Centuries or More</span>
+                    </div>
+                    <div class="entropy-row">
+                        <strong>Example:</strong>
+                        <code>correct horse battery staple</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+            <!-- Interactive Quiz -->
+            <section class="education-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-question-circle"></i> Test Your Knowledge</h2>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question" id="quiz-question">
+                        <h3>Which password is stronger?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="selectAnswer(this, false)">P@ssw0rd123</button>
+                            <button class="quiz-option" onclick="selectAnswer(this, true)">correct-horse-battery-staple</button>
+                        </div>
+                    </div>
+                    <div class="quiz-result" id="quiz-result" style="display: none;">
+                        <div class="result-content">
+                            <i class="fas fa-check-circle"></i>
+                            <h4>Correct!</h4>
+                            <p>The passphrase "correct-horse-battery-staple" is stronger because it's longer and has higher entropy, even though it uses common words.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Section -->
+            <section class="action-section">
+                <div class="action-content">
+                    <h2>Ready to Secure Your Passwords?</h2>
+                    <p>Put your knowledge into practice with our password tools</p>
+                    <div class="action-buttons">
+                        <a href="/analyzer" class="btn btn-primary">
+                            <i class="fas fa-search"></i>
+                            Test Your Passwords
+                        </a>
+                        <a href="/generator" class="btn btn-secondary">
+                            <i class="fas fa-key"></i>
+                            Generate Secure Passwords
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const navToggle = document.querySelector('.nav-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        if (navToggle) {
+            navToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+                this.classList.toggle('active');
+            });
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('.nav-container')) {
+                    navMenu.classList.remove('active');
+                    navToggle.classList.remove('active');
+                }
+            });
+        }
+
+        function selectAnswer(button, isCorrect) {
+            const options = document.querySelectorAll('.quiz-option');
+            const result = document.getElementById('quiz-result');
+            
+            options.forEach(option => {
+                option.disabled = true;
+                if (option === button) {
+                    option.classList.add(isCorrect ? 'correct' : 'incorrect');
+                } else if (isCorrect && option !== button) {
+                    // If user selected wrong answer, highlight the correct one
+                    const correctText = 'correct-horse-battery-staple';
+                    if (option.textContent === correctText) {
+                        option.classList.add('correct');
+                    }
+                }
+            });
+            
+            result.style.display = 'block';
+            
+            if (!isCorrect) {
+                const resultContent = result.querySelector('.result-content');
+                resultContent.innerHTML = `
+                    <i class="fas fa-times-circle"></i>
+                    <h4>Not quite!</h4>
+                    <p>The passphrase "correct-horse-battery-staple" is actually stronger because length matters more than complexity. It has higher entropy despite using common words.</p>
+                `;
+                resultContent.style.color = '#ff6b6b';
+            }
+        }
+    </script>
+</body>
+</html>

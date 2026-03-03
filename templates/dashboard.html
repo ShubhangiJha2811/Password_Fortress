@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Security Dashboard - Password Fortress</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>Password Fortress</span>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/analyzer" class="nav-link">Analyzer</a>
+                <a href="/generator" class="nav-link">Generator</a>
+                <a href="/education" class="nav-link">Education</a>
+                <a href="/dashboard" class="nav-link active">Dashboard</a>
+                <a href="/about" class="nav-link">About</a>
+                <a href="/contact" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-page">
+        <div class="container">
+            <div class="page-header">
+                <h1><i class="fas fa-tachometer-alt"></i> Security Dashboard</h1>
+                <p>Monitor your password security metrics and track improvements over time</p>
+            </div>
+
+            <!-- Overview Cards -->
+            <div class="overview-cards">
+                <div class="overview-card">
+                    <div class="card-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Passwords Analyzed</h3>
+                        <div class="card-number">{{ history|length }}</div>
+                        <div class="card-trend">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>This session</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overview-card">
+                    <div class="card-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Average Strength</h3>
+                        <div class="card-number" id="avg-strength">-</div>
+                        <div class="card-trend">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Security level</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overview-card">
+                    <div class="card-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Security Score</h3>
+                        <div class="card-number" id="security-score">-</div>
+                        <div class="card-trend">
+                            <i class="fas fa-star"></i>
+                            <span>Overall rating</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overview-card">
+                    <div class="card-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Last Analysis</h3>
+                        <div class="card-number" id="last-analysis">Never</div>
+                        <div class="card-trend">
+                            <i class="fas fa-calendar"></i>
+                            <span>Recent activity</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-line"></i> Password Strength Trend</h3>
+                    </div>
+                    <div class="chart-content">
+                        <canvas id="strengthChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-pie"></i> Strength Distribution</h3>
+                    </div>
+                    <div class="chart-content">
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="activity-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-history"></i> Recent Password Analysis</h3>
+                    <a href="/analyzer" class="btn btn-outline">
+                        <i class="fas fa-plus"></i>
+                        Analyze New Password
+                    </a>
+                </div>
+
+                {% if history %}
+                <div class="activity-table">
+                    <div class="table-header">
+                        <div class="table-cell">Timestamp</div>
+                        <div class="table-cell">Strength</div>
+                        <div class="table-cell">Score</div>
+                        <div class="table-cell">Entropy</div>
+                        <div class="table-cell">Status</div>
+                    </div>
+                    {% for entry in history %}
+                    <div class="table-row">
+                        <div class="table-cell">{{ entry.timestamp }}</div>
+                        <div class="table-cell">
+                            <span class="strength-badge strength-{{ entry.strength.lower().replace(' ', '-') }}">
+                                {{ entry.strength }}
+                            </span>
+                        </div>
+                        <div class="table-cell">
+                            <div class="score-display">
+                                <span class="score-number">{{ entry.score }}/5</span>
+                                <div class="mini-progress">
+                                    <div class="mini-fill" style="width: {{ entry.score * 20 }}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-cell">{{ entry.entropy }} bits</div>
+                        <div class="table-cell">
+                            {% if entry.score >= 4 %}
+                                <i class="fas fa-check-circle status-good"></i>
+                            {% elif entry.score >= 3 %}
+                                <i class="fas fa-exclamation-triangle status-warning"></i>
+                            {% else %}
+                                <i class="fas fa-times-circle status-danger"></i>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4>No Analysis History</h4>
+                    <p>Start analyzing passwords to see your security metrics and trends here.</p>
+                    <a href="/analyzer" class="btn btn-primary">
+                        <i class="fas fa-search"></i>
+                        Analyze Your First Password
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Security Recommendations -->
+            <div class="recommendations-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-lightbulb"></i> Security Recommendations</h3>
+                </div>
+                <div class="recommendations-grid">
+                    <div class="recommendation-card">
+                        <div class="rec-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <h4>Use a Password Manager</h4>
+                        <p>Generate and store unique passwords for all your accounts automatically.</p>
+                        <div class="rec-priority high">High Priority</div>
+                    </div>
+                    <div class="recommendation-card">
+                        <div class="rec-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h4>Enable Two-Factor Authentication</h4>
+                        <p>Add an extra layer of security beyond just passwords for critical accounts.</p>
+                        <div class="rec-priority high">High Priority</div>
+                    </div>
+                    <div class="recommendation-card">
+                        <div class="rec-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h4>Regular Security Audits</h4>
+                        <p>Periodically review and update your passwords, especially for sensitive accounts.</p>
+                        <div class="rec-priority medium">Medium Priority</div>
+                    </div>
+                    <div class="recommendation-card">
+                        <div class="rec-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h4>Stay Educated</h4>
+                        <p>Keep up with the latest security best practices and threat awareness.</p>
+                        <div class="rec-priority medium">Medium Priority</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const navToggle = document.querySelector('.nav-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        if (navToggle) {
+            navToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+                this.classList.toggle('active');
+            });
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('.nav-container')) {
+                    navMenu.classList.remove('active');
+                    navToggle.classList.remove('active');
+                }
+            });
+        }
+
+        // Calculate dashboard metrics
+        const history = {{ history | tojson }};
+        
+        function calculateMetrics() {
+            if (history.length === 0) return;
+            
+            // Average strength score
+            const avgScore = history.reduce((sum, entry) => sum + entry.score, 0) / history.length;
+            document.getElementById('avg-strength').textContent = avgScore.toFixed(1) + '/5';
+            
+            // Security score (0-100)
+            const securityScore = Math.round((avgScore / 5) * 100);
+            document.getElementById('security-score').textContent = securityScore + '%';
+            
+            // Last analysis
+            if (history.length > 0) {
+                const lastEntry = history[history.length - 1];
+                document.getElementById('last-analysis').textContent = lastEntry.timestamp.split(' ')[1];
+            }
+        }
+
+        // Create strength trend chart
+        function createStrengthChart() {
+            if (history.length === 0) return;
+            
+            const ctx = document.getElementById('strengthChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: history.map((_, index) => `Analysis ${index + 1}`),
+                    datasets: [{
+                        label: 'Password Strength Score',
+                        data: history.map(entry => entry.score),
+                        borderColor: '#667eea',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 5,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        // Create distribution chart
+        function createDistributionChart() {
+            if (history.length === 0) return;
+            
+            const strengthCounts = {
+                'Very Weak': 0,
+                'Weak': 0,
+                'Medium': 0,
+                'Strong': 0,
+                'Very Strong': 0
+            };
+            
+            history.forEach(entry => {
+                strengthCounts[entry.strength]++;
+            });
+            
+            const ctx = document.getElementById('distributionChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(strengthCounts),
+                    datasets: [{
+                        data: Object.values(strengthCounts),
+                        backgroundColor: [
+                            '#ff6b6b',
+                            '#ffa726',
+                            '#42a5f5',
+                            '#66bb6a',
+                            '#26a69a'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            calculateMetrics();
+            createStrengthChart();
+            createDistributionChart();
+        });
+    </script>
+</body>
+</html>

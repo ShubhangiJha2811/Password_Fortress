@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📞 Contact Us - Password Fortress</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <i class="fas fa-shield-alt"></i>
+            <span>Password Fortress</span>
+        </div>
+        <div class="nav-menu">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/analyzer" class="nav-link">Analyzer</a>
+            <a href="/generator" class="nav-link">Generator</a>
+            <a href="/education" class="nav-link">Education</a>
+            <a href="/dashboard" class="nav-link">Dashboard</a>
+            <a href="/about" class="nav-link">About</a>
+            <a href="/contact" class="nav-link active">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<div class="contact-page">
+    <div class="container">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1><i class="fas fa-envelope"></i> Get in Touch</h1>
+            <p>Have questions, suggestions, or need support? We'd love to hear from you.</p>
+        </div>
+
+        <!-- Contact Content -->
+        <div class="contact-content">
+
+            <!-- Contact Form -->
+            <div class="contact-form-section">
+                <div class="form-header">
+                    <h2>Send us a Message</h2>
+                    <p>Fill out the form below and we'll get back to you as soon as possible.</p>
+                </div>
+
+                <form class="contact-form" id="contact-form">
+
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <!-- Email BELOW name -->
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <!-- Subject -->
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select a topic</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="support">Technical Support</option>
+                            <option value="feature">Feature Request</option>
+                            <option value="bug">Bug Report</option>
+                            <option value="security">Security Concern</option>
+                            <option value="partnership">Partnership</option>
+                        </select>
+                    </div>
+
+                    <!-- Message -->
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="6" placeholder="Tell us how we can help you..." required></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Send Message</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="contact-info-section">
+                <div class="info-header">
+                    <h2>Other Ways to Reach Us</h2>
+                </div>
+
+                <div class="contact-methods">
+
+                    <div class="contact-method">
+                        <div class="method-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="method-content">
+                            <h4>Email Support</h4>
+                            <p>support@passwordfortress.com</p>
+                            <span class="response-time">Response within 24 hours</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="method-icon">
+                            <i class="fab fa-github"></i>
+                        </div>
+                        <div class="method-content">
+                            <h4>GitHub Issues</h4>
+                            <p>github.com/passwordfortress/issues</p>
+                            <span class="response-time">For bug reports and feature requests</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="method-icon">
+                            <i class="fab fa-twitter"></i>
+                        </div>
+                        <div class="method-content">
+                            <h4>Twitter</h4>
+                            <p>@PasswordFortress</p>
+                            <span class="response-time">Follow for updates and tips</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="method-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="method-content">
+                            <h4>Security Issues</h4>
+                            <p>security@passwordfortress.com</p>
+                            <span class="response-time">Confidential security reports</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section (UNCHANGED CONTENT) -->
+        <section class="faq-section">
+            <div class="section-header">
+                <h2><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>Is Password Fortress really free?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! Our core password analysis and generation tools are completely free. We believe everyone deserves access to professional-grade password security tools.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>Do you store my passwords?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely not. All password analysis happens in your browser. We never see, store, or transmit your actual passwords. Only anonymized metrics are used for analysis.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>How accurate is your password strength analysis?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our analysis follows NIST guidelines and industry best practices. We use multiple factors including entropy calculation, common password detection, and pattern analysis to provide accurate strength assessments.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>Can I use this for my organization?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! Password Fortress is suitable for both individual and organizational use. Contact us for enterprise features and deployment options.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>How do I report a security vulnerability?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Please send security reports to security@passwordfortress.com. We take security seriously and will respond promptly to any legitimate concerns.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Message -->
+        <div class="response-message" id="response-message" style="display:none;">
+            <div class="message-content">
+                <i class="fas fa-check-circle"></i>
+                <h3>Message Sent Successfully!</h3>
+                <p>Thank you for contacting us. We'll get back to you within 24 hours.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+// Mobile menu toggle
+const navToggle = document.querySelector('.nav-toggle');
+const navMenu = document.querySelector('.nav-menu');
+
+if (navToggle) {
+    navToggle.addEventListener('click', function() {
+        navMenu.classList.toggle('active');
+        this.classList.toggle('active');
+    });
+    
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function(event) {
+        if (!event.target.closest('.nav-container')) {
+            navMenu.classList.remove('active');
+            navToggle.classList.remove('active');
+        }
+    });
+}
+
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const btn = document.querySelector('.submit-btn');
+    const original = btn.innerHTML;
+
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+    btn.disabled = true;
+
+    setTimeout(() => {
+        document.querySelector('.contact-content').style.display = 'none';
+        document.getElementById('response-message').style.display = 'block';
+        this.reset();
+        btn.innerHTML = original;
+        btn.disabled = false;
+    }, 2000);
+});
+
+function toggleFaq(el) {
+    const item = el.parentElement;
+    const answer = item.querySelector('.faq-answer');
+    const icon = el.querySelector('i');
+
+    item.classList.toggle('active');
+    answer.style.maxHeight = item.classList.contains('active') ? answer.scrollHeight + 'px' : '0';
+    icon.style.transform = item.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0)';
+}
+</script>
+
+</body>
+</html>

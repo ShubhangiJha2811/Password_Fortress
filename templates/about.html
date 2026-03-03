@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ℹ️ About Us - Password Fortress</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <i class="fas fa-shield-alt"></i>
+            <span>Password Fortress</span>
+        </div>
+        <div class="nav-menu">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/analyzer" class="nav-link">Analyzer</a>
+            <a href="/generator" class="nav-link">Generator</a>
+            <a href="/education" class="nav-link">Education</a>
+            <a href="/dashboard" class="nav-link">Dashboard</a>
+            <a href="/about" class="nav-link active">About</a>
+            <a href="/contact" class="nav-link">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<div class="about-page">
+    <div class="container">
+
+        <!-- Hero Section -->
+        <div class="about-hero">
+            <div class="hero-content">
+                <h1>About Password Fortress</h1>
+                <p class="hero-subtitle">
+                    A modern password security platform designed to help individuals and organizations
+                    build stronger digital defenses with confidence.
+                </p>
+            </div>
+            <div class="hero-visual">
+                <div class="security-shield">
+                    <i class="fas fa-shield-alt"></i>
+                    <div class="shield-rings">
+                        <div class="ring ring-1"></div>
+                        <div class="ring ring-2"></div>
+                        <div class="ring ring-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mission Section -->
+        <section class="mission-section">
+            <div class="section-header">
+                <h2><i class="fas fa-bullseye"></i> Our Mission</h2>
+            </div>
+
+            <div class="mission-content">
+                <div class="mission-text">
+                    <p>
+                        In today’s digital-first world, weak and reused passwords remain one of the leading
+                        causes of data breaches. Password Fortress was created to address this critical
+                        security gap by simplifying complex cybersecurity concepts into practical,
+                        real-world solutions.
+                    </p>
+
+                    <p>
+                        Our mission is to make password security accessible, understandable, and actionable
+                        for everyone — from students and professionals to growing organizations. By
+                        combining intelligent password analysis, secure password generation, and clear
+                        educational insights, Password Fortress empowers users to take control of their
+                        online security without compromising privacy.
+                    </p>
+                </div>
+
+                <div class="mission-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">81%</div>
+                        <div class="stat-label">of data breaches involve weak passwords</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">300B+</div>
+                        <div class="stat-label">passwords compromised in recent breaches</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">59%</div>
+                        <div class="stat-label">of users reuse passwords across platforms</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="section-header">
+                <h2><i class="fas fa-cogs"></i> What We Offer</h2>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <h3>Advanced Analysis</h3>
+                    <p>
+                        Analyze password strength using entropy-based evaluation and real-world attack
+                        simulations to identify vulnerabilities instantly.
+                    </p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-random"></i>
+                    </div>
+                    <h3>Secure Generation</h3>
+                    <p>
+                        Generate cryptographically secure passwords with customizable rules to meet both
+                        personal and enterprise-level security needs.
+                    </p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Education First</h3>
+                    <p>
+                        Learn the reasoning behind strong password practices through clear explanations,
+                        examples, and security awareness content.
+                    </p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Progress Tracking</h3>
+                    <p>
+                        Monitor improvements in your password hygiene over time with insights and
+                        personalized security recommendations.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology Section -->
+        <section class="technology-section">
+            <div class="section-header">
+                <h2><i class="fas fa-code"></i> Technology & Security</h2>
+            </div>
+
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h4>Client-Side Processing</h4>
+                    <p>
+                        Password analysis is performed directly in your browser, ensuring your passwords
+                        never leave your device.
+                    </p>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <h4>Zero-Knowledge Architecture</h4>
+                    <p>
+                        We do not store, transmit, or log actual passwords — only anonymized strength
+                        metrics are used.
+                    </p>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h4>Industry Standards</h4>
+                    <p>
+                        Our security logic follows NIST guidelines and industry-recognized best practices.
+                    </p>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <h4>Open & Transparent</h4>
+                    <p>
+                        Our approach encourages transparency and continuous improvement driven by the
+                        security community.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Join the Password Security Revolution</h2>
+                <p>
+                    Start protecting yourself and your organization with professional-grade password
+                    security tools built for the modern web.
+                </p>
+                <div class="cta-buttons">
+                    <a href="/analyzer" class="btn btn-primary">
+                        <i class="fas fa-search"></i>
+                        Analyze Your Passwords
+                    </a>
+                    <a href="/education" class="btn btn-outline">
+                        <i class="fas fa-graduation-cap"></i>
+                        Learn Security Best Practices
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<script>
+// Mobile menu toggle
+const navToggle = document.querySelector('.nav-toggle');
+const navMenu = document.querySelector('.nav-menu');
+
+if (navToggle) {
+    navToggle.addEventListener('click', function() {
+        navMenu.classList.toggle('active');
+        this.classList.toggle('active');
+    });
+    
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function(event) {
+        if (!event.target.closest('.nav-container')) {
+            navMenu.classList.remove('active');
+            navToggle.classList.remove('active');
+        }
+    });
+}
+</script>
+
+</body>
+</html>

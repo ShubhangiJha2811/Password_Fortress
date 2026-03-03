@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 Password Analyzer - Password Fortress</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>Password Fortress</span>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/analyzer" class="nav-link active">Analyzer</a>
+                <a href="/generator" class="nav-link">Generator</a>
+                <a href="/education" class="nav-link">Education</a>
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/about" class="nav-link">About</a>
+                <a href="/contact" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="background-animation">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-search"></i>
+                <h1>Password Analyzer</h1>
+            </div>
+            <p class="subtitle">Analyze your password strength with military-grade precision</p>
+        </div>
+
+        <form method="POST" class="password-form">
+            <div class="input-group">
+                <label for="password">Enter Your Password</label>
+                <div class="password-box">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" name="password" id="password" placeholder="Type your password here..." required>
+                    <button type="button" class="eye-toggle" onclick="togglePassword()">
+                        <i class="fas fa-eye" id="eye-icon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="analyze-btn">
+                <i class="fas fa-search"></i>
+                <span>Analyze Password</span>
+                <div class="btn-glow"></div>
+            </button>
+        </form>
+
+        {% if result %}
+        <div class="result-section">
+            <div class="strength-indicator">
+                <div class="strength-header">
+                    <h3>Password Strength</h3>
+                    <div class="strength-badge strength-{{ result.strength.lower().replace(' ', '-') }}">
+                        {{ result.strength }}
+                    </div>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ result.score * 20 }}%"></div>
+                        <div class="progress-glow" style="width: {{ result.score * 20 }}%"></div>
+                    </div>
+                    <span class="score-text">{{ result.score }}/5</span>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h4>Entropy</h4>
+                        <p>{{ result.entropy }} bits</p>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h4>Crack Time</h4>
+                        <p>{{ result.crack_time }}</p>
+                    </div>
+                </div>
+            </div>
+
+            {% if result.feedback %}
+            <div class="suggestions-section">
+                <h3><i class="fas fa-lightbulb"></i> Improvement Suggestions</h3>
+                <div class="suggestions-list">
+                    {% for tip in result.feedback %}
+                        <div class="suggestion-item">
+                            <i class="fas fa-arrow-right"></i>
+                            <span>{{ tip }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="security-details">
+                <div class="detail-card">
+                    <div class="detail-header" onclick="toggleDetail('salt-detail')">
+                        <h4><i class="fas fa-key"></i> Security Salt</h4>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="detail-content" id="salt-detail">
+                        <div class="hash-display">{{ result.salt }}</div>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-header" onclick="toggleDetail('hash-detail')">
+                        <h4><i class="fas fa-fingerprint"></i> SHA-256 Hash</h4>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="detail-content" id="hash-detail">
+                        <div class="hash-display">{{ result.hash }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const navToggle = document.querySelector('.nav-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        if (navToggle) {
+            navToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+                this.classList.toggle('active');
+            });
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('.nav-container')) {
+                    navMenu.classList.remove('active');
+                    navToggle.classList.remove('active');
+                }
+            });
+        }
+
+        function togglePassword() {
+            const pwd = document.getElementById("password");
+            const eyeIcon = document.getElementById("eye-icon");
+            
+            if (pwd.type === "password") {
+                pwd.type = "text";
+                eyeIcon.className = "fas fa-eye-slash";
+            } else {
+                pwd.type = "password";
+                eyeIcon.className = "fas fa-eye";
+            }
+        }
+
+        function toggleDetail(detailId) {
+            const detail = document.getElementById(detailId);
+            const header = detail.previousElementSibling;
+            const icon = header.querySelector('.toggle-icon');
+            
+            detail.classList.toggle('active');
+            icon.classList.toggle('rotated');
+        }
+
+        // Add input animation
+        const passwordInput = document.getElementById('password');
+        if (passwordInput) {
+            passwordInput.addEventListener('input', function() {
+                this.parentElement.classList.add('typing');
+                clearTimeout(this.timeout);
+                this.timeout = setTimeout(() => {
+                    this.parentElement.classList.remove('typing');
+                }, 1000);
+            });
+        }
+
+        // Add result animation on load
+        {% if result %}
+        document.addEventListener('DOMContentLoaded', function() {
+            const resultSection = document.querySelector('.result-section');
+            if (resultSection) {
+                resultSection.classList.add('animate-in');
+            }
+        });
+        {% endif %}
+    </script>
+</body>
+</html>

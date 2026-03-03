@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 Password Fortress - Professional Password Security Suite</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="home-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>Password Fortress</span>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link active">Home</a>
+                <a href="/analyzer" class="nav-link">Analyzer</a>
+                <a href="/generator" class="nav-link">Generator</a>
+                <a href="/education" class="nav-link">Education</a>
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/about" class="nav-link">About</a>
+                <a href="/contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+                <div class="shape shape-5"></div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Secure Your Digital Life with <span class="gradient-text">Password Fortress</span></h1>
+                <p>Professional-grade password security tools to protect your accounts and data. Analyze, generate, and manage passwords with military-grade precision.</p>
+                <div class="hero-buttons">
+                    <a href="/analyzer" class="btn btn-primary">
+                        <i class="fas fa-search"></i>
+                        Analyze Password
+                    </a>
+                    <a href="/generator" class="btn btn-secondary">
+                        <i class="fas fa-key"></i>
+                        Generate Password
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="security-visualization">
+                    <div class="shield-container">
+                        <i class="fas fa-shield-alt main-shield"></i>
+                        <div class="orbit orbit-1">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div class="orbit orbit-2">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <div class="orbit orbit-3">
+                            <i class="fas fa-fingerprint"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Comprehensive Security Suite</h2>
+                <p>Everything you need to maintain strong password security</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Password Analysis</h3>
+                    <p>Advanced algorithms analyze your password strength, entropy, and vulnerability to common attacks.</p>
+                    <a href="/analyzer" class="feature-link">Try Analyzer <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-random"></i>
+                    </div>
+                    <h3>Secure Generation</h3>
+                    <p>Generate cryptographically secure passwords with customizable complexity and character sets.</p>
+                    <a href="/generator" class="feature-link">Generate Now <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Security Education</h3>
+                    <p>Learn best practices, common vulnerabilities, and how to maintain strong password hygiene.</p>
+                    <a href="/education" class="feature-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>Security Dashboard</h3>
+                    <p>Track your password security metrics and monitor improvement over time.</p>
+                    <a href="/dashboard" class="feature-link">View Dashboard <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="statistics">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="81">0</div>
+                    <div class="stat-label">% of breaches involve weak passwords</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="300">0</div>
+                    <div class="stat-label">Billion passwords compromised in 2023</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="12">0</div>
+                    <div class="stat-label">Characters minimum for strong passwords</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="59">0</div>
+                    <div class="stat-label">% of people reuse passwords</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Tips Section -->
+    <section class="security-tips">
+        <div class="container">
+            <div class="section-header">
+                <h2>Essential Security Tips</h2>
+                <p>Follow these guidelines to maximize your password security</p>
+            </div>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h4>Never Reuse Passwords</h4>
+                    <p>Each account should have a unique password to prevent credential stuffing attacks.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-ruler"></i>
+                    </div>
+                    <h4>Use Adequate Length</h4>
+                    <p>Passwords should be at least 12 characters long, with 16+ being ideal for sensitive accounts.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h4>Mix Character Types</h4>
+                    <p>Combine uppercase, lowercase, numbers, and symbols for maximum complexity.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h4>Enable 2FA</h4>
+                    <p>Two-factor authentication adds an extra layer of security beyond just passwords.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Secure Your Passwords?</h2>
+                <p>Start analyzing and generating secure passwords today with our professional tools.</p>
+                <div class="cta-buttons">
+                    <a href="/analyzer" class="btn btn-primary">Get Started</a>
+                    <a href="/education" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Password Fortress</span>
+                    </div>
+                    <p>Professional password security tools for individuals and organizations.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <ul>
+                        <li><a href="/analyzer">Password Analyzer</a></li>
+                        <li><a href="/generator">Password Generator</a></li>
+                        <li><a href="/dashboard">Security Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="/education">Security Education</a></li>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Password Fortress. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const navToggle = document.querySelector('.nav-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        if (navToggle) {
+            navToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+                this.classList.toggle('active');
+            });
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.nav-container')) {
+                navMenu.classList.remove('active');
+                if (navToggle) navToggle.classList.remove('active');
+            }
+        });
+
+        // Animated counters
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const increment = target / 100;
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current);
+                    }
+                }, 20);
+            });
+        }
+
+        // Trigger counter animation when in view
+        const statsSection = document.querySelector('.statistics');
+        if (statsSection) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            });
+            observer.observe(statsSection);
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
